@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-950 text-slate-100 font-sans;
+  }
+  * {
+    @apply border-navy-600/70;
+  }
+}
+
+@layer components {
+  .ts-card {
+    @apply bg-navy-900 border border-navy-600/70 rounded-lg;
+  }
+  .ts-input {
+    @apply w-full bg-navy-950 border border-navy-600 rounded-md px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/40;
+  }
+  .ts-label {
+    @apply block text-xs font-medium text-slate-300 mb-1.5;
+  }
+  .ts-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 text-sm font-medium text-white transition-colors;
+  }
+  .ts-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-navy-800 hover:bg-navy-700 border border-navy-600 disabled:opacity-50 disabled:cursor-not-allowed px-4 py-2 text-sm font-medium text-slate-200 transition-colors;
+  }
+  .ts-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-red-600/90 hover:bg-red-500 disabled:opacity-50 px-3 py-1.5 text-xs font-medium text-white transition-colors;
+  }
+}
+
+/* Subtle engineering scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070b14;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f3154;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2b4373;
+}

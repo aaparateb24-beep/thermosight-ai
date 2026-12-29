@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: thermosight-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-thermosight}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-thermosight}
+      POSTGRES_DB: ${POSTGRES_DB:-thermosight}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-thermosight}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: thermosight-backend
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-thermosight}:${POSTGRES_PASSWORD:-thermosight}@postgres:5432/${POSTGRES_DB:-thermosight}
+      STORAGE_DIR: /app/storage
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+    volumes:
+      - ./storage:/app/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000/api
+    container_name: thermosight-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
