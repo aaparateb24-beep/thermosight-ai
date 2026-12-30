@@ -7,7 +7,7 @@ ThermoSight AI is an engineering decision-support platform for industrial therma
 > **Important Scientific & Safety Disclaimer:**  
 > ThermoSight AI is a research and engineering decision-support prototype. It does **not** provide certified industrial fault diagnosis, confirmed equipment-failure predictions, clinical validation, medical diagnosis, or absolute physical temperature measurements from non-radiometric images.
 
----
+
 
 ## Key Features
 
